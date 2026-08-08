@@ -1,98 +1,154 @@
-# vinext-starter
+# 🚀 Civic Lens
 
-A clean full-stack starter running on
-[vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and
-Drizzle support.
+> An AI-powered civic issue reporting and analysis platform designed to improve communication between citizens and authorities.
 
-## Prerequisites
+![Civic Lens Banner](https://via.placeholder.com/1200x400)
 
-- Node.js `>=22.13.0`
+## 🌍 Overview
 
-## Quick Start
+Civic Lens is a smart civic technology platform that helps citizens report, track, and analyze public issues efficiently.
+
+The platform aims to create a bridge between communities and authorities by organizing civic complaints, providing insights, and enabling data-driven decision-making.
+
+---
+
+## ❓ Problem Statement
+
+Civic issues often remain unresolved due to:
+
+- Lack of an effective reporting platform
+- Difficulty in prioritizing problems
+- Poor communication between citizens and authorities
+- Unstructured complaint data
+
+Civic Lens addresses these challenges by providing a centralized and intelligent solution.
+
+---
+
+## 💡 Our Solution
+
+Civic Lens provides a digital platform where users can:
+
+- Report civic issues easily
+- Organize and manage complaints
+- Analyze issue patterns
+- Generate meaningful insights
+- Improve civic engagement
+
+---
+
+## ✨ Features
+
+### 🏙️ Civic Issue Reporting
+- Submit public issues with relevant details
+- Maintain organized complaint records
+- Improve visibility of local problems
+
+### 🤖 Intelligent Analysis
+- Smart categorization of issues
+- AI-assisted insights
+- Data-driven prioritization
+
+### 📊 Dashboard & Insights
+- Visual representation of civic issues
+- Track complaint trends
+- Support better decision-making
+
+### 🌐 Community Engagement
+- Encourages citizens to actively participate
+- Creates transparency in issue reporting
+
+---
+
+## 🛠️ Tech Stack
+
+### Frontend
+- Next.js
+- TypeScript
+- CSS
+
+### Backend & Database
+- Node.js
+- Drizzle ORM
+- SQL Database
+
+### Development Tools
+- Vite
+- GitHub
+
+---
+
+## 📂 Project Structure
+
+```
+Civic-Lens/
+│
+├── app/              # Application pages and components
+├── public/           # Static assets
+├── db/               # Database configuration
+├── drizzle/          # Database migrations and ORM setup
+├── worker/           # Background services
+├── tests/            # Testing files
+│
+├── package.json      # Project dependencies
+├── next.config.ts    # Next.js configuration
+└── tsconfig.json     # TypeScript configuration
+```
+
+---
+
+## 🚀 Getting Started
+
+### Clone the repository
+
+```bash
+git clone https://github.com/imhari07/Civic-Lens.git
+```
+
+### Install dependencies
 
 ```bash
 npm install
+```
+
+### Run the development server
+
+```bash
 npm run dev
-npm run build
 ```
 
-This starter does not use `wrangler.jsonc`.
+The application will be available at:
 
-## Included Shape
-
-- edit site code under `app/`
-- `.openai/hosting.json` declares optional Sites D1 and R2 bindings
-- `vite.config.ts` simulates declared bindings for local development
-- `db/schema.ts` starts intentionally empty
-- `examples/d1/` contains an optional D1 example surface
-- `drizzle.config.ts` supports local migration generation when needed
-
-## Workspace Auth Headers
-
-OpenAI workspace sites can read the current user's email from
-`oai-authenticated-user-email`.
-
-SIWC-authenticated workspace sites may also receive
-`oai-authenticated-user-full-name` when the user's SIWC profile has a non-empty
-`name` claim. The full-name value is percent-encoded UTF-8 and is accompanied by
-`oai-authenticated-user-full-name-encoding: percent-encoded-utf-8`.
-
-Treat the full name as optional and fall back to email when it is absent:
-
-```tsx
-import { headers } from "next/headers";
-
-export default async function Home() {
-  const requestHeaders = await headers();
-  const email = requestHeaders.get("oai-authenticated-user-email");
-  const encodedFullName = requestHeaders.get("oai-authenticated-user-full-name");
-  const fullName =
-    encodedFullName &&
-    requestHeaders.get("oai-authenticated-user-full-name-encoding") ===
-      "percent-encoded-utf-8"
-      ? decodeURIComponent(encodedFullName)
-      : null;
-
-  const displayName = fullName ?? email;
-  // ...
-}
+```
+http://localhost:3000
 ```
 
-## Optional Dispatch-Owned ChatGPT Sign-In
+---
 
-Import the ready-to-use helpers from `app/chatgpt-auth.ts` when the site needs
-optional or required ChatGPT sign-in:
+## 🏗️ Future Enhancements
 
-- Use `getChatGPTUser()` for optional signed-in UI.
-- Use `requireChatGPTUser(returnTo)` for server-rendered pages that should send
-  anonymous visitors through Sign in with ChatGPT.
-- Use `chatGPTSignInPath(returnTo)` and `chatGPTSignOutPath(returnTo)` for
-  browser links or actions.
-- Pass a same-origin relative `returnTo` path for the destination after sign-in
-  or sign-out. The helper validates and safely encodes it.
-- Mark protected pages with `export const dynamic = "force-dynamic"` because
-  they depend on per-request identity headers.
+- Real-time civic issue tracking
+- Advanced AI-based recommendations
+- Integration with government platforms
+- Mobile application support
+- More powerful analytics dashboards
 
-Dispatch owns `/signin-with-chatgpt`, `/signout-with-chatgpt`, `/callback`, the
-OAuth cookies, and identity header injection. Do not implement app routes for
-those reserved paths. Routes that do not import and call the helper remain
-anonymous-compatible.
+---
 
-SIWC establishes identity only; it does not prove workspace membership. Use the
-Sites hosting platform's access policy controls for workspace-wide restrictions,
-or enforce explicit server-side membership or allowlist checks.
+## 🏆 Hackathon Project
 
-Use SIWC for account pages, user-specific dashboards, saved records, and write
-actions tied to the current ChatGPT user. Leave public content anonymous.
+Civic Lens was developed as a hackathon project focused on using technology to solve real-world civic challenges and improve community participation.
 
-## Useful Commands
+---
 
-- `npm run dev`: start local development
-- `npm run build`: verify the vinext build output
-- `npm test`: build the starter and verify its rendered loading skeleton
-- `npm run db:generate`: generate Drizzle migrations after schema changes
+## 👥 Team
 
-## Learn More
+### Team Zero Error
 
-- [vinext Documentation](https://github.com/cloudflare/vinext)
-- [Drizzle D1 Guide](https://orm.drizzle.team/docs/get-started/d1-new)
+Built with ❤️ to create meaningful social impact.
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License.
