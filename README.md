@@ -96,6 +96,21 @@ Civic-Lens/
 ```
 
 ---
+## 📸 Screenshots
+
+### 🏠 Homepage
+
+![Homepage](public/screenshots/home.png)
+
+
+### 📊 Dashboard
+
+![Dashboard](public/screenshots/dashboard.png)
+
+
+### 📝 Issue Reporting
+
+![Issue Reporting](public/screenshots/report.png)
 
 ## 🚀 Getting Started
 
