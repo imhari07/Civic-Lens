@@ -2,8 +2,6 @@
 
 > An AI-powered civic issue reporting and analysis platform designed to improve communication between citizens and authorities.
 
-![Civic Lens Banner](https://via.placeholder.com/1200x400)
-
 ## 🌍 Overview
 
 Civic Lens is a smart civic technology platform that helps citizens report, track, and analyze public issues efficiently.
@@ -156,18 +154,3 @@ Civic Lens was developed as a hackathon project focused on using technology to s
 
 ---
 
-## 👥 Team
-
-### Team Zero Error
-
-Built with ❤️ to create meaningful social impact.
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License.
-
-## 🌐 Live Demo
-
-🔗 https://your-vercel-link.vercel.app
